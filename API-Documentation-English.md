@@ -631,28 +631,6 @@ AWT 画布覆盖在窗口内容之上，支持：
 
 ---
 
-## 5. Build Script
-
-项目根目录提供 `build.ps1` 构建脚本，一键完成构建+部署+推送：
-
-```powershell
-.\build.ps1              # 构建+部署+推送（默认 180s 超时）
-.\build.ps1 -NoPush      # 只构建+部署
-.\build.ps1 -Timeout 300 # 自定义超时 300 秒
-```
-
-- **超时自动杀进程**：构建超过设定秒数 → `Stop-Process` 杀进程（含子进程）→ 退出报错
-- **自动备份部署**：旧 jar 备份为 `.bak-时间戳`，新 jar 部署到 `mods/codeblock-mod-26.2.jar`
-- **自动推送**：有改动时 `git add -A` + commit + push 到 GitHub main 分支
-
-## 6. GitHub Actions CI/CD CI/CD
-
-push 到 main/master 分支自动触发 GitHub Actions（Windows runner）：
-
-1. **build**：Checkout → Setup JDK 25 → Gradle Build → Verify jar → Upload artifact
-2. **release**：gh CLI 创建 tag v0.1.1 + GitHub Release + 上传 jar
-3. **notify**：成功通知 / 失败 webhook
-
 Release 发布后可通过 gh-proxy 拉回本地测试：
 
 ```powershell
