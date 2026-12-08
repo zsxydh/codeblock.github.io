@@ -284,6 +284,17 @@
   <script src="js/download3d.js" data-page-node-id="ZuESEwCRJsoaAhtDoa5JoD"></script>
   <script src="js/main.js" data-page-node-id="w1K7cAzalUZeNuaj98yENf"></script>
 
+  <script data-page-node-id="ctxmenu-embed">
+  // 框架右键菜单：被嵌入 iframe 时，拦截默认右键菜单并把坐标上报给父页面
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+    window.parent.postMessage({
+      type: 'SHOW_CUSTOM_CONTEXT_MENU',
+      x: e.clientX,
+      y: e.clientY
+    }, '*');
+  });
+  </script>
 
 
 </body></html>

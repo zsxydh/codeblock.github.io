@@ -50,7 +50,15 @@
     .c { color:#7c8797; font-style:italic; }
     .f { color:#ffcb6b; }
   </style>
-<style id="__dm_no_drag_style__">* { -webkit-user-drag: none !important; }</style><style id="__dm_bindable_badge_style__">[data-sp-bindable="database"]{outline:1px dashed #0088ff;outline-offset:2px;border-radius:4px;}[data-sp-bindable="database"] *{pointer-events:none !important;transition:none !important;animation:none !important;}[data-sp-bindable="database"]{transition:none !important;animation:none !important;}</style></head>
+<style id="__dm_no_drag_style__">* { -webkit-user-drag: none !important; }</style>
+<script data-page-node-id="iframe-detect">
+if (window.self !== window.top) document.documentElement.classList.add('in-iframe');
+</script>
+<style data-page-node-id="iframe-ctxmenu">
+html.in-iframe body { padding-top: 0 !important; }
+html.in-iframe header.header { position: sticky !important; top: 0; z-index: 60; }
+</style>
+<style id="__dm_bindable_badge_style__">[data-sp-bindable="database"]{outline:1px dashed #0088ff;outline-offset:2px;border-radius:4px;}[data-sp-bindable="database"] *{pointer-events:none !important;transition:none !important;animation:none !important;}[data-sp-bindable="database"]{transition:none !important;animation:none !important;}</style></head>
 <body data-page-node-id="zBweykE3J5ENY8LePwIGli" style="position: relative;">
 
   <header class="header" data-page-node-id="UcmO2EP5Ujuxcej7ZEVQ1U">
@@ -688,6 +696,18 @@ ctx.<span class="f" data-page-node-id="gPNtErZgG3OyACMMKscavo">executeCommand</s
     });
     if (sections[0]) setCurrent(sections[0].id);
   })();
+  </script>
+
+  <script data-page-node-id="ctxmenu-embed">
+  // 框架右键菜单：被嵌入 iframe 时，拦截默认右键菜单并把坐标上报给父页面
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+    window.parent.postMessage({
+      type: 'SHOW_CUSTOM_CONTEXT_MENU',
+      x: e.clientX,
+      y: e.clientY
+    }, '*');
+  });
   </script>
 
 
