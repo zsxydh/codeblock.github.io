@@ -144,6 +144,15 @@ CodeBlock Mod 是一个基于 Fabric 的 Minecraft 模组，允许玩家通过 B
 - 优化热重载机制，减少卡顿时间。
 - 支持多方块协同（通过事件总线或全局变量）。
 
---- 
+## 远程传输方块实现原理
+
+- **静态注册表** `ConcurrentHashMap<String, BlockPos>` 记录所有已放置的 RBT 位置（按 ownId 索引）
+- **配对映射** `ConcurrentHashMap<String, String>` 记录 pairedId → ownId 的配对关系
+- **neighborChanged** 检测到供电变化 → 遍历注册表 → `updateNeighborsAt` 通知所有其他 RBT 同刻重新评估
+- **getSignal**/**getDirectSignal** 返回 `hasNeighborSignal ? 15 : 0`（全强度）
+- **BlockEntity NBT** 存 ownId + pairedId + sendFace，跨区块加载恢复配对关系
+- **代码方块配对**：CodeBlockEntity NBT 存 remoteId + remotePair + remoteFace，`getRemoteSignal` 通过静态注册表查找配对 RBT 读取信号
+
+---
 
 *文档由 WorkBuddy 自动生成基于项目摘要，旨在提供逐步实施指南，确保从基础验证到高级功能的平稳过渡。*
