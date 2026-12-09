@@ -579,6 +579,49 @@ AWT 画布覆盖在窗口内容之上，支持：
 - `neighborChanged` 检测到供电变化 → 遍历注册表 → `updateNeighborsAt` 通知所有其他 RBT 同刻重新评估
 - `getSignal`/`getDirectSignal` 返回 `hasNeighborSignal ? 15 : 0`（全强度）
 
+### 配对系统
+
+远程传输方块支持两种使用方式：
+
+#### 方式一：管理面板（Shift+右键）
+
+1. Shift+右键远程传输方块 → 打开管理面板
+2. 设置本方块编号（Own ID）
+3. 设置配对方块编号（Paired ID）
+4. 设置发送面（Send Face 0-5：下/上/北/南/西/东）
+5. 保存 → 两个编号配对方可双向传输
+
+**配对规则**：
+- 双方都写了对方编号 → 双向传输
+- 只写对方编号没写自己 → 单向（只能你发，对方不能发给你）
+- Unbind 取消配对 / Rebind 重新配对
+
+#### 方式二：代码 API（ctx.*）
+
+代码方块可通过 API 与远程传输方块配对：
+
+| 方法 | 说明 |
+|------|------|
+| `ctx.setRemoteId("codeblock_1")` | 设置本代码方块的远程编号 |
+| `ctx.getRemoteId()` | 获取本代码方块的远程编号 |
+| `ctx.setRemotePair("rbt_A")` | 设置配对的远程传输方块编号 |
+| `ctx.getRemotePair()` | 获取配对的远程传输方块编号 |
+| `ctx.setRemoteFace(3)` | 设置发送面（0-5：下/上/北/南/西/东） |
+| `ctx.getRemoteSignal(channel)` | 读取配对 RBT 的红石信号（channel 0-5） |
+| `ctx.setRemoteSignal(channel, value)` | 发送红石信号到配对 RBT |
+| `ctx.unbindRemote()` | 取消配对 |
+
+**六面方向**：channel/face 0=下 1=上 2=北 3=南 4=西 5=东
+
+**示例**：代码方块读取远程红石 → 控制门
+
+```
+ctx.setRemoteId("codeblock_1");      // 本方块编号
+ctx.setRemotePair("rbt_A");          // 配对 RBT 编号
+int signal = ctx.getRemoteSignal(3); // 读南面信号
+if (signal > 0) { ctx.cout(0, 15); } // 有信号 → 输出红石
+```
+
 ---
 
 ## 语言系统
