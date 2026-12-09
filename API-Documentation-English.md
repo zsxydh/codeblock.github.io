@@ -630,9 +630,4 @@ AWT 画布覆盖在窗口内容之上，支持：
 - `getSignal`/`getDirectSignal` 返回 `hasNeighborSignal ? 15 : 0`（全强度）
 
 ---
-
-Release 发布后可通过 gh-proxy 拉回本地测试：
-
-```powershell
-Invoke-WebRequest -Uri 'https://gh-proxy.com/https://github.com/Zhangky123789/codeblock-mod/releases/download/v0.1.1/codeblock-mod-0.1.1.jar' -OutFile 'D:\mc\.minecraft\mods\codeblock-mod-26.2-ci.jar'
 ```
